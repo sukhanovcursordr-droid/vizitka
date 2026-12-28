@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Алексей Суханов</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f1ea;
+      --card: #fffdf8;
+      --ink: #1f2430;
+      --muted: #5c6573;
+      --line: #e4ddd0;
+      --accent: #2f5d50;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+
+    .card {
+      width: min(640px, calc(100% - 32px));
+      margin: 32px auto;
+      padding: 32px 28px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 2rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .role {
+      margin: 0 0 28px;
+      color: var(--accent);
+      font-family: "Segoe UI", sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    section + section {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-family: "Segoe UI", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    p {
+      margin: 0;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    li + li {
+      margin-top: 6px;
+    }
+
+    .contacts {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    .contacts li + li {
+      margin-top: 8px;
+    }
+
+    .contacts span {
+      display: inline-block;
+      min-width: 6.5rem;
+      color: var(--muted);
+    }
+
+    #ev-code {
+      display: inline-block;
+      margin: 0;
+      padding: 8px 12px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      background: #eef4f1;
+      border: 1px solid #c9ddd5;
+      border-radius: 8px;
+      color: var(--accent);
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        width: calc(100% - 24px);
+        margin: 12px auto;
+        padding: 24px 18px;
+      }
+
+      h1 {
+        font-size: 1.7rem;
+      }
+
+      .contacts span {
+        display: block;
+        min-width: 0;
+        margin-bottom: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header>
+      <h1>Алексей Суханов</h1>
+      <p class="role">Студент</p>
+    </header>
+
+    <section>
+      <h2>Обо мне</h2>
+      <p>Учусь и интересуюсь тем, как устроены простые сайты. Люблю разбирать задачи по шагам и доводить мелочи до аккуратного вида.</p>
+    </section>
+
+    <section>
+      <h2>Увлечения</h2>
+      <ul>
+        <li>Прогулки по городу</li>
+        <li>Настольные игры</li>
+        <li>Любительская фотография</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Контакты</h2>
+      <ul class="contacts">
+        <li><span>Почта</span> alexey.sukhanov@example.com</li>
+        <li><span>Telegram</span> @sukhanov_example</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Личный код</h2>
+      <p id="ev-code">EV-7V8VCK</p>
+    </section>
+  </main>
+</body>
+</html>
