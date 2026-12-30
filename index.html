@@ -172,6 +172,37 @@
       color: var(--accent);
     }
 
+    .quote-button {
+      margin: 0 0 12px;
+      padding: 8px 14px;
+      border: 1px solid var(--button-border);
+      border-radius: 999px;
+      background: var(--button-bg);
+      color: var(--ink);
+      font-family: "Segoe UI", sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+
+    .quote-button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    #ev-quote {
+      color: var(--ink);
+    }
+
+    #ev-quote .quote-code {
+      display: inline-block;
+      margin-top: 8px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
     @media (max-width: 480px) {
       .theme-toggle {
         top: 12px;
@@ -229,6 +260,12 @@
     </section>
 
     <section>
+      <h2>Цитата</h2>
+      <button class="quote-button" type="button">Случайная цитата</button>
+      <p id="ev-quote">Нажмите кнопку, чтобы увидеть цитату. <span class="quote-code">EV-7V8VCK</span></p>
+    </section>
+
+    <section>
       <h2>Личный код</h2>
       <p id="ev-code">EV-7V8VCK</p>
     </section>
@@ -263,6 +300,29 @@
         var saved = savedTheme();
         if (saved === "light" || saved === "dark") return;
         applyTheme(media.matches ? "dark" : "light");
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var quotes = [
+        "Сначала маленький шаг, потом ещё один — так и получается дорога.",
+        "Аккуратность — это когда мелочь не спорит с целым.",
+        "Если страница читается спокойно, день уже удался.",
+        "План экономит время, даже когда кажется лишним.",
+        "Хорошая цитата не кричит, она остаётся."
+      ];
+      var button = document.querySelector(".quote-button");
+      var quote = document.getElementById("ev-quote");
+
+      button.addEventListener("click", function () {
+        var index = Math.floor(Math.random() * quotes.length);
+        quote.textContent = "";
+        quote.appendChild(document.createTextNode(quotes[index] + " "));
+        var code = document.createElement("span");
+        code.className = "quote-code";
+        code.textContent = "EV-7V8VCK";
+        quote.appendChild(code);
       });
     })();
   </script>
